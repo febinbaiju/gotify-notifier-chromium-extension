@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gotify Notifier — Options</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="options-page">
+  <main class="options-container">
+    <header class="options-header">
+      <div class="brand-lockup">
+        <img src="icon.png" alt="Gotify Notifier" class="brand-icon">
+        <div>
+          <h1 class="brand-title">Gotify Notifier</h1>
+          <p class="brand-subtitle">Configure your server connection and notification behavior</p>
+        </div>
+      </div>
+      <div id="statusPill" class="status-pill status-unconfigured">
+        <span class="status-dot"></span>
+        <span id="statusText">Checking...</span>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="connection-heading">
+      <div class="card-header">
+        <h2 id="connection-heading" class="card-heading">Server Connection</h2>
+        <p class="card-subheading">Connect to your self-hosted Gotify instance using a Client Token.</p>
+      </div>
+
+      <form id="settingsForm" novalidate style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="field">
+          <label class="field-label" for="gotifyUrl">
+            <span>Gotify Server URL</span>
+          </label>
+          <input
+            id="gotifyUrl"
+            name="gotifyUrl"
+            type="url"
+            class="input"
+            placeholder="https://gotify.example.com or http://192.168.1.6:8012"
+            autocomplete="url"
+            spellcheck="false"
+            required
+          >
+          <div id="urlError" class="field-error" role="alert"></div>
+          <div id="wsPreview" class="field-hint">
+            Include <code>http://</code> or <code>https://</code> (and port if needed).
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="appToken">
+            <span>Client Token</span>
+          </label>
+          <div class="input-wrap">
+            <input
+              id="appToken"
+              name="appToken"
+              type="password"
+              class="input has-trailing"
+              placeholder="Paste your Gotify Client Token"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            >
+            <button
+              type="button"
+              id="toggleTokenBtn"
+              class="input-trailing-btn"
+              aria-label="Show client token"
+              title="Show or hide token"
+            >
+              <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <div id="tokenError" class="field-error" role="alert"></div>
+          <div class="field-hint">
+            Create this under <strong>Clients</strong> in your Gotify dashboard (not <em>Apps</em>).
+          </div>
+        </div>
+
+        <div id="statusBanner" class="banner" role="status" aria-live="polite">
+          <span id="bannerMessage"></span>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" id="clearConfigBtn" class="btn btn-danger-ghost">Clear Config</button>
+          <div class="actions-group">
+            <button type="button" id="testBtn" class="btn">Test Connection</button>
+            <button type="submit" id="saveBtn" class="btn btn-primary">Save &amp; Connect</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="prefs-heading">
+      <div class="card-header">
+        <h2 id="prefs-heading" class="card-heading">Notification Preferences</h2>
+        <p class="card-subheading">Control how incoming Gotify messages alert you in Chrome.</p>
+      </div>
+
+      <div>
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <span class="toggle-title">Desktop Notifications</span>
+            <span class="toggle-desc">Show native OS popups when a new Gotify message arrives</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="notificationsEnabled" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <span class="toggle-title">Silent Mode</span>
+            <span class="toggle-desc">Suppress notification sound when supported by your OS</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="silentNotifications">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <label for="minPriority" class="toggle-title">Minimum Desktop Alert Priority</label>
+            <span class="toggle-desc">Lower-priority messages still appear in the popup history</span>
+          </div>
+          <select id="minPriority" class="select" style="width: auto; min-width: 155px;">
+            <option value="0">All priorities (0+)</option>
+            <option value="4">Normal &amp; high (4+)</option>
+            <option value="8">High only (8+)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="tips-heading">
+      <div class="card-header">
+        <h2 id="tips-heading" class="card-heading">Connection Tips</h2>
+      </div>
+      <ul class="tips-list">
+        <li>Use <code>https://</code> behind a reverse proxy (Caddy, Nginx, Traefik) with WebSocket <code>Upgrade</code> and <code>Connection</code> headers enabled.</li>
+        <li>For local LAN servers (such as <code>http://192.168.x.x</code>), ensure Chrome and macOS Local Network permissions allow access.</li>
+        <li>Credentials are stored locally in this browser profile via <code>chrome.storage.local</code> and never synced externally.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="utils.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

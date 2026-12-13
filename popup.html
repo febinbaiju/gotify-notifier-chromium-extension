@@ -1,17 +1,85 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <style>
-    body { font-family: sans-serif; padding: 10px; width: 250px; }
-    button { padding: 5px 10px; margin-top: 10px; }
-    #msg { font-size: 14px; margin-top: 10px; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gotify Notifier</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <h3>Last Gotify Message</h3>
-  <div id="msg">Loading...</div>
-  <button id="copyBtn">Copy to Clipboard</button>
+<body class="popup-body">
+  <div class="popup-shell">
+    <header class="popup-header">
+      <div class="popup-brand">
+        <img src="icon.png" alt="Gotify">
+        <div class="popup-title-group">
+          <div class="popup-title">Gotify Notifier</div>
+          <button type="button" id="hostBtn" class="popup-host-link" title="Open server settings">
+            Not configured
+          </button>
+        </div>
+      </div>
 
+      <div class="popup-header-right">
+        <div id="statusBadge" class="status-pill status-unconfigured">
+          <span class="status-dot"></span>
+          <span id="statusText">Setup Needed</span>
+        </div>
+        <button type="button" id="optionsBtn" class="icon-btn" title="Extension Options" aria-label="Extension Options">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="popup-content">
+      <div id="setupCard" class="setup-card" style="display: none;">
+        <div class="setup-card-title">Connect your Gotify server</div>
+        <div class="setup-card-desc">
+          Add your server URL and client token in Options to start receiving real-time notifications.
+        </div>
+        <div>
+          <button type="button" id="setupOptionsBtn" class="btn btn-primary">Open Options</button>
+        </div>
+      </div>
+
+      <div id="popupBanner" class="banner" role="status" aria-live="polite">
+        <span id="popupBannerMsg"></span>
+      </div>
+
+      <div class="tabs-bar" role="tablist">
+        <button type="button" id="tabMessagesBtn" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelMessages">
+          <span>Messages</span>
+          <span id="msgCountBadge" class="tab-count">0</span>
+        </button>
+        <button type="button" id="tabLogsBtn" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelLogs">
+          <span>Activity Log</span>
+          <span id="logCountBadge" class="tab-count">0</span>
+        </button>
+      </div>
+
+      <section id="panelMessages" class="tab-panel active" role="tabpanel" aria-labelledby="tabMessagesBtn">
+        <div id="messagesContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </section>
+
+      <section id="panelLogs" class="tab-panel" role="tabpanel" aria-labelledby="tabLogsBtn">
+        <div class="section-header">
+          <span>Connection Events</span>
+          <button type="button" id="clearLogsBtn" class="section-link">Clear logs</button>
+        </div>
+        <div id="logConsole" class="log-console"></div>
+      </section>
+    </main>
+
+    <footer class="popup-footer">
+      <button type="button" id="copyBtn" class="btn" disabled>Copy Latest</button>
+      <button type="button" id="reconnectBtn" class="btn btn-primary">Reconnect</button>
+      <button type="button" id="testBtn" class="btn">Test Alert</button>
+    </footer>
+  </div>
+
+  <script src="utils.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
